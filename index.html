@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080809">
+  <meta name="description" content="RLCTEAM — ekipa Rocket League. Szybka rotacja, wspólna gra i walka o każdą piłkę.">
+  <title>RLCTEAM — Rocket League</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080809;
+      --panel: #111113;
+      --panel-raised: #18181b;
+      --text: #f7f5f5;
+      --muted: #9c999d;
+      --red: #ff252d;
+      --red-dark: #a90c16;
+      --line: rgba(255,255,255,.12);
+      --content: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: absolute; z-index: 3; inset: 0 0 auto; border-bottom: 1px solid var(--line); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 76px; height: 54px; filter: drop-shadow(0 0 12px rgba(255,37,45,.26)); }
+    .brand-name { font-size: 13px; font-weight: 850; letter-spacing: .2em; }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: #d0cdd0; font-size: 13px; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta { padding: 10px 17px; border: 1px solid var(--line); border-radius: 3px; }
+    .hero {
+      min-height: 760px;
+      min-height: min(850px, 100svh);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 74% 58%, rgba(161,16,27,.24), transparent 34%),
+        linear-gradient(110deg, #080809 26%, #0c090b 68%, #13090b);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: .2;
+      background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(90deg, transparent, #000 65%);
+    }
+    .hero-inner { position: relative; z-index: 1; padding-top: 85px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin-bottom: 18px; font-size: clamp(62px, 10vw, 124px); line-height: .83; font-style: italic; font-weight: 950; letter-spacing: -.085em; text-transform: uppercase; }
+    h1 span { display: block; color: var(--red); }
+    .hero-copy { max-width: 450px; margin-bottom: 30px; color: #b7b2b6; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 11px; padding: 0 21px; border: 1px solid var(--red); border-radius: 3px; background: var(--red); color: #fff; font-size: 12px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); background: #e51420; }
+    .button svg { width: 16px; height: 16px; }
+    .button-secondary { border-color: var(--line); background: rgba(255,255,255,.03); }
+    .button-secondary:hover { border-color: var(--red); background: rgba(255,37,45,.08); }
+    .hero-emblem {
+      position: absolute;
+      z-index: 0;
+      width: min(47vw, 610px);
+      right: max(2vw, calc((100vw - var(--content)) / 2 - 20px));
+      top: 50%;
+      transform: translateY(-41%) rotate(-7deg);
+      opacity: .92;
+      filter: drop-shadow(0 20px 65px rgba(255,20,35,.28));
+    }
+    .hero-foot { position: absolute; right: max(24px, calc((100vw - var(--content)) / 2)); bottom: 32px; color: #aaa4a8; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .ticker { overflow: hidden; border-block: 1px solid var(--line); background: #101012; }
+    .ticker-inner { min-height: 52px; display: flex; align-items: center; justify-content: center; gap: clamp(18px, 4vw, 55px); color: #d2ced1; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .ticker span { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+    .ticker span::before { content: "✦"; color: var(--red); font-size: 12px; }
+    .about { padding: 110px 0 120px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 86px; align-items: center; }
+    h2 { margin-bottom: 18px; font-size: clamp(38px, 5vw, 60px); line-height: .99; font-style: italic; font-weight: 850; letter-spacing: -.065em; text-transform: uppercase; }
+    .about-copy { max-width: 500px; color: var(--muted); font-size: 15px; }
+    .about-copy p { margin-bottom: 16px; }
+    .about-art { position: relative; min-height: 310px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(ellipse at center, rgba(188,17,28,.2), transparent 55%), var(--panel); }
+    .about-art::before, .about-art::after { content: ""; position: absolute; width: 85%; height: 46%; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; transform: perspective(350px) rotateX(68deg); }
+    .about-art::after { width: 60%; height: 32%; border-color: rgba(255,37,45,.3); }
+    .about-logo { position: relative; z-index: 1; width: 66%; max-width: 360px; filter: drop-shadow(0 0 25px rgba(255,37,45,.4)); }
+    .section { padding: 98px 0 108px; background: #101012; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
+    .section-heading h2 { max-width: 530px; margin: 0; }
+    .section-heading > p { max-width: 310px; margin: 0 0 4px; color: var(--muted); font-size: 13px; }
+    .playstyle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .play-card { min-height: 230px; padding: 25px; border: 1px solid var(--line); background: linear-gradient(145deg, #19191c, #111113 72%); }
+    .play-number { display: block; margin-bottom: 36px; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+    .play-card h3 { margin-bottom: 9px; font-size: 19px; font-style: italic; font-weight: 850; letter-spacing: -.035em; text-transform: uppercase; }
+    .play-card p { max-width: 290px; margin: 0; color: var(--muted); font-size: 13px; }
+    .recruit { padding: 104px 0; }
+    .recruit-box { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 35px; padding: clamp(30px, 6vw, 70px); border: 1px solid rgba(255,37,45,.4); background: radial-gradient(ellipse at 100% 100%, rgba(255,37,45,.19), transparent 50%), #111113; }
+    .recruit-box h2 { max-width: 630px; margin: 0; }
+    .recruit-box .button { flex: 0 0 auto; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; }
+    .footer-inner p { margin: 0; }
+    .footer-brand { color: var(--text); font-size: 12px; font-weight: 900; letter-spacing: .18em; }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--content), calc(100% - 36px)); }
+      .nav { min-height: 72px; }
+      .brand-logo { width: 63px; height: 46px; }
+      .brand-name { display: none; }
+      .nav-links { gap: 16px; font-size: 11px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .nav-cta { padding: 8px 11px; }
+      .hero { min-height: 740px; min-height: min(790px, 100svh); }
+      .hero-inner { padding-top: 64px; }
+      .hero-emblem { width: 83vw; right: -25vw; top: 61%; opacity: .38; }
+      .hero-copy { max-width: 390px; font-size: 14px; }
+      .hero-foot { bottom: 22px; font-size: 9px; }
+      .ticker-inner { justify-content: flex-start; overflow: hidden; gap: 25px; }
+      .about { padding: 76px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-art { min-height: 230px; }
+      .section { padding: 76px 0; }
+      .section-heading { display: block; margin-bottom: 28px; }
+      .section-heading > p { margin-top: 15px; }
+      .playstyle-grid { grid-template-columns: 1fr; }
+      .play-card { min-height: 190px; }
+      .play-number { margin-bottom: 24px; }
+      .recruit { padding: 68px 0; }
+      .recruit-box { align-items: flex-start; flex-direction: column; }
+      .footer-inner { min-height: 72px; }
+    }
+    @media (max-width: 390px) {
+      .nav-links { gap: 11px; }
+      .nav-links a:first-child { display: none; }
+      h1 { font-size: 58px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Nawigacja główna">
+      <a class="brand" href="#start" aria-label="RLCTEAM — strona główna">
+        <svg class="brand-logo" viewBox="0 0 320 150" role="img" aria-label="Logo RLCTEAM">
+          <defs><linearGradient id="logo-color" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#eee9e9"/><stop offset=".55" stop-color="#ff5057"/><stop offset="1" stop-color="#ff101d"/></linearGradient></defs>
+          <text x="154" y="106" text-anchor="middle" fill="url(#logo-color)" font-family="Arial Black, Impact, sans-serif" font-size="100" font-style="italic" font-weight="900" letter-spacing="-9">RLC</text>
+          <path d="M12 82 304 49 274 69 44 92Z" fill="#080809"/>
+          <text x="171" y="76" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="900">team</text>
+        </svg>
+        <span class="brand-name">RLCTEAM</span>
+      </a>
+      <div class="nav-links">
+        <a href="#o-nas">O drużynie</a>
+        <a href="#styl-gry">Styl gry</a>
+        <a class="nav-cta" href="#rekrutacja">Rekrutacja <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="hero-inner wrap">
+        <p class="eyebrow">Rocket League • Polska</p>
+        <h1>Wbijamy<br><span>na aerial.</span></h1>
+        <p class="hero-copy">RLCTEAM — gramy szybko, rotujemy z głową i walczymy o każdą piłkę. Na boisku liczy się zgranie całej ekipy.</p>
+        <div class="hero-actions">
+          <a class="button" href="#o-nas">Poznaj RLCTEAM <span aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="#rekrutacja">Dołącz do gry</a>
+        </div>
+      </div>
+      <svg class="hero-emblem" viewBox="0 0 620 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="car-paint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#d9d4d7"/><stop offset=".45" stop-color="#ff4b53"/><stop offset="1" stop-color="#a30010"/></linearGradient>
+          <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff1d2b" stop-opacity="0"/><stop offset="1" stop-color="#ff1d2b" stop-opacity=".85"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
+        </defs>
+        <path d="M32 286 252 239 420 258 600 220 432 290 209 314Z" fill="url(#trail)" opacity=".8"/>
+        <ellipse cx="371" cy="315" rx="180" ry="25" fill="#ff1726" opacity=".28" filter="url(#glow)"/>
+        <path d="m177 270 43-53 93-20 87 18 42 46 69 17-17 47-90 13-38-31-132-8-35 33-73-9-24-31Z" fill="url(#car-paint)" stroke="#fff" stroke-opacity=".46" stroke-width="3"/>
+        <path d="m247 217 67-14 68 15 28 38-185-4Z" fill="#111114" stroke="#ff7278" stroke-opacity=".65" stroke-width="3"/>
+        <path d="m264 222 50-10 15 31-76-1Zm77-9 37 8 20 24h-43Z" fill="#b9dbe5" fill-opacity=".72"/>
+        <path d="m172 273-98-28 60 41-53 17 89 8Zm340-7 75 13-59 13 40 22-93-11Z" fill="#ff2834"/>
+        <path d="M193 286h287" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+        <circle cx="231" cy="310" r="37" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="231" cy="310" r="17" fill="#ff2935"/>
+        <circle cx="431" cy="310" r="37" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="431" cy="310" r="17" fill="#ff2935"/>
+        <path d="m260 350-65 19m24-29-96 15m336-2 74 14" stroke="#ff252d" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+      </svg>
+      <span class="hero-foot">Boostuj. Rotuj. Strzelaj.</span>
+    </section>
+
+    <div class="ticker" aria-label="Nasze motto">
+      <div class="ticker-inner wrap">
+        <span>Team play</span><span>Fast rotations</span><span>Clean touches</span><span>RLCTEAM</span>
+      </div>
+    </div>
+
+    <section class="about wrap" id="o-nas">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">Kim jesteśmy</p>
+          <h2>Więcej niż<br>solo queue.</h2>
+          <div class="about-copy">
+            <p>RLCTEAM to ekipa Rocket League, która stawia na komunikację, pewne rotacje i dobrą atmosferę — zarówno w meczu, jak i poza nim.</p>
+            <p>Gramy zespołowo, wyciągamy wnioski po każdej akcji i nie odpuszczamy, kiedy piłka jest jeszcze w grze.</p>
+          </div>
+        </div>
+        <div class="about-art" aria-label="Logo RLCTEAM">
+          <svg class="about-logo" viewBox="0 0 320 150" aria-hidden="true">
+            <defs><linearGradient id="about-logo-color" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#eee9e9"/><stop offset=".55" stop-color="#ff5057"/><stop offset="1" stop-color="#ff101d"/></linearGradient></defs>
+            <text x="154" y="106" text-anchor="middle" fill="url(#about-logo-color)" font-family="Arial Black, Impact, sans-serif" font-size="100" font-style="italic" font-weight="900" letter-spacing="-9">RLC</text>
+            <path d="M12 82 304 49 274 69 44 92Z" fill="#080809"/>
+            <text x="171" y="76" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="900">team</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="styl-gry">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Na boisku</p><h2>Gramy z głową.<br>Atakujemy razem.</h2></div>
+          <p>Każdy mecz to komunikacja, dobre decyzje i wsparcie dla teammate'a. Tak budujemy naszą grę.</p>
+        </div>
+        <div class="playstyle-grid">
+          <article class="play-card">
+            <span class="play-number">01 / ROTACJA</span>
+            <h3>Zawsze jest backup</h3>
+            <p>Trzymamy pozycje i asekurujemy się nawzajem. Presja działa najlepiej, kiedy cała trójka jest w grze.</p>
+          </article>
+          <article class="play-card">
+            <span class="play-number">02 / KOMUNIKACJA</span>
+            <h3>Callujemy konkretnie</h3>
+            <p>Krótki call, szybka decyzja. Wiemy, kto atakuje, kto broni i kiedy pora odpuścić piłkę.</p>
+          </article>
+          <article class="play-card">
+            <span class="play-number">03 / TEAMPLAY</span>
+            <h3>Tworzymy okazje</h3>
+            <p>Podania, follow-upy i wspólne akcje. Gramy dla wyniku drużyny, nie tylko własnego highlightu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="recruit wrap" id="rekrutacja">
+      <div class="recruit-box">
+        <div>
+          <p class="eyebrow">Miejsce w składzie czeka</p>
+          <h2>Szukasz ekipy?<br>Zagraj z RLCTEAM.</h2>
+        </div>
+        <a class="button" href="mailto:kontakt@rlcteam.example?subject=Rekrutacja%20RLCTEAM">
+          Napisz do nas
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <a class="footer-brand" href="#start">RLCTEAM</a>
+      <p>© <span id="year">2026</span> RLCTEAM • Rocket League</p>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
