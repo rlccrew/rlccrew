@@ -40,6 +40,8 @@
     .nav-links { display: flex; align-items: center; gap: 34px; color: #d0cdd0; font-size: 13px; }
     .nav-links a:hover { color: var(--red); }
     .nav-cta { padding: 10px 17px; border: 1px solid var(--line); border-radius: 3px; }
+    .nav-login { padding: 9px 13px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+    .nav-login:hover { border-color: var(--red); color: var(--text); }
     .hero {
       min-height: 760px;
       min-height: min(850px, 100svh);
@@ -66,7 +68,7 @@
     .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { max-width: 720px; margin-bottom: 18px; font-size: clamp(62px, 10vw, 124px); line-height: .83; font-style: italic; font-weight: 950; letter-spacing: -.085em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin-bottom: 18px; font-size: clamp(52px, 8vw, 100px); line-height: .9; font-style: italic; font-weight: 950; letter-spacing: -.075em; text-transform: uppercase; }
     h1 span { display: block; color: var(--red); }
     .hero-copy { max-width: 450px; margin-bottom: 30px; color: #b7b2b6; font-size: 16px; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
@@ -112,6 +114,16 @@
     .recruit-box { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 35px; padding: clamp(30px, 6vw, 70px); border: 1px solid rgba(255,37,45,.4); background: radial-gradient(ellipse at 100% 100%, rgba(255,37,45,.19), transparent 50%), #111113; }
     .recruit-box h2 { max-width: 630px; margin: 0; }
     .recruit-box .button { flex: 0 0 auto; }
+    .auth-dialog { width: min(440px, calc(100% - 32px)); padding: 0; border: 1px solid rgba(255,37,45,.4); background: var(--panel); color: var(--text); }
+    .auth-dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(5px); }
+    .auth-content { position: relative; padding: 32px; }
+    .auth-content h2 { margin-bottom: 10px; font-size: 32px; }
+    .auth-content > p:not(.eyebrow) { color: var(--muted); font-size: 13px; }
+    .auth-close { position: absolute; top: 14px; right: 16px; border: 0; background: transparent; color: var(--muted); font-size: 25px; cursor: pointer; }
+    .auth-providers { display: grid; gap: 10px; margin-top: 21px; }
+    .auth-providers .button { width: 100%; }
+    .auth-providers .button:disabled { cursor: not-allowed; opacity: .48; transform: none; }
+    .auth-status { min-height: 42px; margin: 17px 0 0 !important; color: #d5d0d3 !important; font-size: 12px !important; }
     footer { border-top: 1px solid var(--line); }
     .footer-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; }
     .footer-inner p { margin: 0; }
@@ -119,11 +131,13 @@
     @media (max-width: 760px) {
       .wrap { width: min(var(--content), calc(100% - 36px)); }
       .nav { min-height: 72px; }
-      .brand-logo { width: 63px; height: 46px; }
-      .brand-name { display: none; }
+      .brand-logo { width: 54px; height: 40px; }
+      .brand-name { font-size: 10px; letter-spacing: .1em; }
       .nav-links { gap: 16px; font-size: 11px; }
+      .nav-links a[href="#o-nas"] { display: none; }
       .nav-links a:nth-child(2) { display: none; }
       .nav-cta { padding: 8px 11px; }
+      .nav-login { padding: 7px 9px; }
       .hero { min-height: 740px; min-height: min(790px, 100svh); }
       .hero-inner { padding-top: 64px; }
       .hero-emblem { width: 83vw; right: -25vw; top: 61%; opacity: .38; }
@@ -144,9 +158,12 @@
       .footer-inner { min-height: 72px; }
     }
     @media (max-width: 390px) {
-      .nav-links { gap: 11px; }
+      .nav-links { gap: 7px; font-size: 10px; }
       .nav-links a:first-child { display: none; }
-      h1 { font-size: 58px; }
+      .nav-cta { padding: 7px 8px; }
+      .nav-login { padding: 7px 8px; }
+      .brand-logo { width: 50px; height: 38px; }
+      h1 { font-size: 39px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -156,19 +173,21 @@
 <body>
   <header class="topbar">
     <nav class="nav wrap" aria-label="Nawigacja główna">
-      <a class="brand" href="#start" aria-label="RLCTEAM — strona główna">
-        <svg class="brand-logo" viewBox="0 0 320 150" role="img" aria-label="Logo RLCTEAM">
+      <a class="brand" href="#start" aria-label="RLCCREW — strona główna">
+        <svg class="brand-logo" viewBox="0 0 320 150" role="img" aria-label="Logo RLCCREW">
           <defs><linearGradient id="logo-color" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#eee9e9"/><stop offset=".55" stop-color="#ff5057"/><stop offset="1" stop-color="#ff101d"/></linearGradient></defs>
           <text x="154" y="106" text-anchor="middle" fill="url(#logo-color)" font-family="Arial Black, Impact, sans-serif" font-size="100" font-style="italic" font-weight="900" letter-spacing="-9">RLC</text>
           <path d="M12 82 304 49 274 69 44 92Z" fill="#080809"/>
-          <text x="171" y="76" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="900">team</text>
+          <text x="171" y="76" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="18" font-weight="900">crew</text>
         </svg>
-        <span class="brand-name">RLCTEAM</span>
+        <span class="brand-name">RLCCREW</span>
       </a>
       <div class="nav-links">
         <a href="#o-nas">O drużynie</a>
         <a href="#styl-gry">Styl gry</a>
-        <a class="nav-cta" href="#rekrutacja">Rekrutacja <span aria-hidden="true">↗</span></a>
+        <a href="https://discord.gg/5vS7Gjc6w" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a class="nav-cta" href="#rekrutacja">Rekrutacja</a>
+        <button class="nav-login" type="button" id="open-login">Logowanie</button>
       </div>
     </nav>
   </header>
@@ -177,10 +196,10 @@
     <section class="hero" id="start">
       <div class="hero-inner wrap">
         <p class="eyebrow">Rocket League • Polska</p>
-        <h1>Wbijamy<br><span>na aerial.</span></h1>
+        <h1>Wbijajcie na<br>nasz serwer<br><span>Discord</span></h1>
         <p class="hero-copy">RLCTEAM — gramy szybko, rotujemy z głową i walczymy o każdą piłkę. Na boisku liczy się zgranie całej ekipy.</p>
         <div class="hero-actions">
-          <a class="button" href="#o-nas">Poznaj RLCTEAM <span aria-hidden="true">↘</span></a>
+          <a class="button" href="https://discord.gg/5vS7Gjc6w" target="_blank" rel="noopener noreferrer">Wbijaj na Discord <span aria-hidden="true">↗</span></a>
           <a class="button button-secondary" href="#rekrutacja">Dołącz do gry</a>
         </div>
       </div>
@@ -271,12 +290,107 @@
     </section>
   </main>
 
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <div class="auth-content">
+      <button class="auth-close" type="button" id="close-login" aria-label="Zamknij okno logowania">×</button>
+      <p class="eyebrow">RLCCREW account</p>
+      <h2 id="auth-title">Zaloguj się</h2>
+      <p>Wybierz konto, którym chcesz się zalogować.</p>
+      <div class="auth-providers">
+        <button class="button" type="button" id="login-discord">Kontynuuj przez Discord</button>
+        <button class="button button-secondary" type="button" id="login-google">Kontynuuj przez Google</button>
+        <button class="button button-secondary" type="button" id="logout" hidden>Wyloguj</button>
+      </div>
+      <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <footer>
     <div class="footer-inner wrap">
       <a class="footer-brand" href="#start">RLCTEAM</a>
       <p>© <span id="year">2026</span> RLCTEAM • Rocket League</p>
     </div>
   </footer>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const SUPABASE_URL = "WSTAW_URL_PROJEKTU_SUPABASE";
+    const SUPABASE_PUBLISHABLE_KEY = "WSTAW_KLUCZ_PUBLISHABLE_LUB_ANON";
+    const authDialog = document.getElementById("auth-dialog");
+    const authStatus = document.getElementById("auth-status");
+    const loginDiscord = document.getElementById("login-discord");
+    const loginGoogle = document.getElementById("login-google");
+    const logoutButton = document.getElementById("logout");
+    const supabaseReady = Boolean(window.supabase)
+      && SUPABASE_URL.startsWith("https://")
+      && !SUPABASE_URL.startsWith("WSTAW_")
+      && SUPABASE_PUBLISHABLE_KEY.length > 20
+      && !SUPABASE_PUBLISHABLE_KEY.startsWith("WSTAW_");
+    const authClient = supabaseReady
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+    function updateSession(session) {
+      loginDiscord.hidden = Boolean(session);
+      loginGoogle.hidden = Boolean(session);
+      logoutButton.hidden = !session;
+      if (session) {
+        authStatus.textContent = "Zalogowano.";
+      } else if (authClient) {
+        authStatus.textContent = "Nie zalogowano.";
+      }
+    }
+
+    if (!authClient) {
+      loginDiscord.disabled = true;
+      loginGoogle.disabled = true;
+      authStatus.textContent = window.supabase
+        ? "Logowanie wymaga konfiguracji projektu Supabase."
+        : "Nie udało się załadować logowania. Odśwież stronę i spróbuj ponownie.";
+    } else {
+      authClient.auth.onAuthStateChange((_event, session) => updateSession(session));
+    }
+
+    document.getElementById("open-login").addEventListener("click", () => authDialog.showModal());
+    document.getElementById("close-login").addEventListener("click", () => authDialog.close());
+    authDialog.addEventListener("click", event => {
+      if (event.target === authDialog) authDialog.close();
+    });
+
+    async function signIn(provider) {
+      if (!authClient) return;
+      loginDiscord.disabled = true;
+      loginGoogle.disabled = true;
+      authStatus.textContent = "Łączenie z dostawcą logowania…";
+      const redirectTo = window.location.href.split(/[?#]/)[0];
+      try {
+        const { error } = await authClient.auth.signInWithOAuth({
+          provider,
+          options: { redirectTo }
+        });
+        if (error) authStatus.textContent = `Nie udało się rozpocząć logowania: ${error.message}`;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        authStatus.textContent = `Nie udało się rozpocząć logowania: ${message}`;
+      } finally {
+        loginDiscord.disabled = false;
+        loginGoogle.disabled = false;
+      }
+    }
+
+    loginDiscord.addEventListener("click", () => signIn("discord"));
+    loginGoogle.addEventListener("click", () => signIn("google"));
+    logoutButton.addEventListener("click", async () => {
+      if (!authClient) return;
+      try {
+        const { error } = await authClient.auth.signOut();
+        authStatus.textContent = error ? `Nie udało się wylogować: ${error.message}` : "Wylogowano.";
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        authStatus.textContent = `Nie udało się wylogować: ${message}`;
+      }
+    });
+  </script>
 </body>
 </html>
