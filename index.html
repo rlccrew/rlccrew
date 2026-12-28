@@ -69,7 +69,7 @@
     h1, h2, h3, p { margin-top: 0; }
     h1 { max-width: 760px; margin-bottom: 18px; font-size: clamp(52px, 8vw, 100px); line-height: .9; font-style: italic; font-weight: 950; letter-spacing: -.075em; text-transform: uppercase; }
     h1 span { display: block; color: var(--red); }
-    .hero-copy { max-width: 450px; margin-bottom: 30px; color: #b7b2b6; font-size: 16px; }
+    .hero-copy { max-width: 360px; margin-bottom: 30px; color: #b7b2b6; font-size: 16px; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     .button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 11px; padding: 0 21px; border: 1px solid var(--red); border-radius: 3px; background: var(--red); color: #fff; font-size: 12px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; transition: transform .2s ease, background .2s ease; }
     .button:hover { transform: translateY(-2px); background: #e51420; }
@@ -83,16 +83,14 @@
       right: max(2vw, calc((100vw - var(--content)) / 2 - 20px));
       top: 50%;
       transform: translateY(-41%) rotate(-7deg);
-      opacity: .28;
+      opacity: .92;
       filter: drop-shadow(0 20px 65px rgba(255,20,35,.28));
     }
     .about { padding: 110px 0 120px; }
     .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
     h2 { margin-bottom: 18px; font-size: clamp(38px, 5vw, 60px); line-height: .99; font-style: italic; font-weight: 850; letter-spacing: -.065em; text-transform: uppercase; }
-    .about-art { position: relative; width: min(100%, 760px); min-height: 310px; margin-inline: auto; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(ellipse at center, rgba(188,17,28,.2), transparent 55%), var(--panel); }
-    .about-art::before, .about-art::after { content: ""; position: absolute; width: 85%; height: 46%; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; transform: perspective(350px) rotateX(68deg); }
-    .about-art::after { width: 60%; height: 32%; border-color: rgba(255,37,45,.3); }
-    .about-logo { position: relative; z-index: 1; width: 66%; max-width: 360px; filter: drop-shadow(0 0 25px rgba(255,37,45,.4)); }
+    .about-art { position: relative; width: min(100%, 760px); min-height: 310px; margin-inline: auto; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at center, rgba(188,17,28,.2), transparent 55%), transparent; }
+    .about-logo { position: relative; z-index: 1; width: 66%; max-width: 360px; opacity: .18; filter: drop-shadow(0 0 25px rgba(255,37,45,.4)); }
     .auth-dialog { width: min(440px, calc(100% - 32px)); padding: 0; border: 1px solid rgba(255,37,45,.4); background: var(--panel); color: var(--text); }
     .auth-dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(5px); }
     .auth-dialog [hidden] { display: none !important; }
@@ -131,7 +129,7 @@
       .nav-login { padding: 7px 9px; }
       .hero { min-height: 740px; min-height: min(790px, 100svh); }
       .hero-inner { padding-top: 64px; }
-      .hero-emblem { width: 83vw; right: -25vw; top: 61%; opacity: .18; }
+      .hero-emblem { width: 83vw; right: -25vw; top: 61%; opacity: .38; }
       .hero-copy { max-width: 390px; font-size: 14px; }
       .about { padding: 76px 0; }
 
@@ -181,21 +179,20 @@
       </div>
       <svg class="hero-emblem" viewBox="0 0 620 400" aria-hidden="true">
         <defs>
-          <linearGradient id="car-paint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".44" stop-color="#d9d4d7"/><stop offset=".48" stop-color="#ff4b53"/><stop offset="1" stop-color="#a30010"/></linearGradient>
-          <linearGradient id="car-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d5edf3"/><stop offset="1" stop-color="#718c98"/></linearGradient>
-          <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff1d2b" stop-opacity="0"/><stop offset="1" stop-color="#ff1d2b" stop-opacity=".65"/></linearGradient>
+          <linearGradient id="car-paint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#d9d4d7"/><stop offset=".45" stop-color="#ff4b53"/><stop offset="1" stop-color="#a30010"/></linearGradient>
+          <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff1d2b" stop-opacity="0"/><stop offset="1" stop-color="#ff1d2b" stop-opacity=".85"/></linearGradient>
           <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
         </defs>
-        <path d="M55 278 166 258 285 268 408 244 584 256 455 290 230 318 96 304Z" fill="url(#trail)" opacity=".7"/>
-        <ellipse cx="326" cy="320" rx="178" ry="24" fill="#ff1726" opacity=".22" filter="url(#glow)"/>
-        <path d="m92 270 38-16 29-34 16-37q4-9 15-9h124q17 0 31 16l39 43 108 15 42 22-11 28-50 7q-8-37-44-37t-45 38l-116 3q-8-37-44-37t-45 38l-51-6-25-20Z" fill="url(#car-paint)" stroke="#fff" stroke-opacity=".46" stroke-width="3"/>
-        <path d="m174 222 12-29q3-8 12-8h49v38Zm83-37h45q12 0 22 13l20 24h-87Z" fill="url(#car-glass)" stroke="#ff7278" stroke-opacity=".52" stroke-width="3"/>
-        <path d="m250 185-1 39m80-37-7 37" stroke="#f7f5f5" stroke-opacity=".55" stroke-width="3"/>
-        <path d="m150 255 30-7m204-16 15 14 92 13" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="3"/>
-        <path d="m99 271-48-15 35 27-27 14 48 3m422-33 68 8-47 15 32 17-57-5" fill="#ff2834"/>
-        <circle cx="218" cy="299" r="36" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="218" cy="299" r="16" fill="#ff2935"/>
-        <circle cx="421" cy="299" r="36" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="421" cy="299" r="16" fill="#ff2935"/>
-        <path d="m249 348-58 16m25-28-81 12m311-1 67 11" stroke="#ff252d" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+        <path d="M32 286 252 239 420 258 600 220 432 290 209 314Z" fill="url(#trail)" opacity=".8"/>
+        <ellipse cx="371" cy="315" rx="180" ry="25" fill="#ff1726" opacity=".28" filter="url(#glow)"/>
+        <path d="m177 270 43-53 93-20 87 18 42 46 69 17-17 47-90 13-38-31-132-8-35 33-73-9-24-31Z" fill="url(#car-paint)" stroke="#fff" stroke-opacity=".46" stroke-width="3"/>
+        <path d="m247 217 67-14 68 15 28 38-185-4Z" fill="#111114" stroke="#ff7278" stroke-opacity=".65" stroke-width="3"/>
+        <path d="m264 222 50-10 15 31-76-1Zm77-9 37 8 20 24h-43Z" fill="#b9dbe5" fill-opacity=".72"/>
+        <path d="m172 273-98-28 60 41-53 17 89 8Zm340-7 75 13-59 13 40 22-93-11Z" fill="#ff2834"/>
+        <path d="M193 286h287" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+        <circle cx="231" cy="310" r="37" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="231" cy="310" r="17" fill="#ff2935"/>
+        <circle cx="431" cy="310" r="37" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="431" cy="310" r="17" fill="#ff2935"/>
+        <path d="m260 350-65 19m24-29-96 15m336-2 74 14" stroke="#ff252d" stroke-width="5" stroke-linecap="round" opacity=".65"/>
       </svg>
     </section>
 
