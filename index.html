@@ -39,7 +39,6 @@
     .brand-name { font-size: 13px; font-weight: 850; letter-spacing: .2em; }
     .nav-links { display: flex; align-items: center; gap: 34px; color: #d0cdd0; font-size: 13px; }
     .nav-links a:hover { color: var(--red); }
-    .nav-cta { padding: 10px 17px; border: 1px solid var(--line); border-radius: 3px; }
     .nav-login { padding: 9px 13px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
     .nav-login:hover { border-color: var(--red); color: var(--text); }
     .hero {
@@ -93,11 +92,9 @@
     .ticker span { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
     .ticker span::before { content: "✦"; color: var(--red); font-size: 12px; }
     .about { padding: 110px 0 120px; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 86px; align-items: center; }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
     h2 { margin-bottom: 18px; font-size: clamp(38px, 5vw, 60px); line-height: .99; font-style: italic; font-weight: 850; letter-spacing: -.065em; text-transform: uppercase; }
-    .about-copy { max-width: 500px; color: var(--muted); font-size: 15px; }
-    .about-copy p { margin-bottom: 16px; }
-    .about-art { position: relative; min-height: 310px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(ellipse at center, rgba(188,17,28,.2), transparent 55%), var(--panel); }
+    .about-art { position: relative; width: min(100%, 760px); min-height: 310px; margin-inline: auto; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(ellipse at center, rgba(188,17,28,.2), transparent 55%), var(--panel); }
     .about-art::before, .about-art::after { content: ""; position: absolute; width: 85%; height: 46%; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; transform: perspective(350px) rotateX(68deg); }
     .about-art::after { width: 60%; height: 32%; border-color: rgba(255,37,45,.3); }
     .about-logo { position: relative; z-index: 1; width: 66%; max-width: 360px; filter: drop-shadow(0 0 25px rgba(255,37,45,.4)); }
@@ -110,12 +107,9 @@
     .play-number { display: block; margin-bottom: 36px; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
     .play-card h3 { margin-bottom: 9px; font-size: 19px; font-style: italic; font-weight: 850; letter-spacing: -.035em; text-transform: uppercase; }
     .play-card p { max-width: 290px; margin: 0; color: var(--muted); font-size: 13px; }
-    .recruit { padding: 104px 0; }
-    .recruit-box { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 35px; padding: clamp(30px, 6vw, 70px); border: 1px solid rgba(255,37,45,.4); background: radial-gradient(ellipse at 100% 100%, rgba(255,37,45,.19), transparent 50%), #111113; }
-    .recruit-box h2 { max-width: 630px; margin: 0; }
-    .recruit-box .button { flex: 0 0 auto; }
     .auth-dialog { width: min(440px, calc(100% - 32px)); padding: 0; border: 1px solid rgba(255,37,45,.4); background: var(--panel); color: var(--text); }
     .auth-dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(5px); }
+    .auth-dialog [hidden] { display: none !important; }
     .auth-content { position: relative; padding: 32px; }
     .auth-content h2 { margin-bottom: 10px; font-size: 32px; }
     .auth-content > p:not(.eyebrow) { color: var(--muted); font-size: 13px; }
@@ -123,6 +117,17 @@
     .auth-providers { display: grid; gap: 10px; margin-top: 21px; }
     .auth-providers .button { width: 100%; }
     .auth-providers .button:disabled { cursor: not-allowed; opacity: .48; transform: none; }
+    .auth-email { display: grid; gap: 11px; margin-top: 21px; }
+    .auth-email-form { display: grid; gap: 9px; }
+    .auth-email-form label { color: var(--muted); font-size: 12px; }
+    .auth-email-form input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--text); font: inherit; }
+    .auth-email-form input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .auth-email-form .button { width: 100%; margin-top: 5px; }
+    .auth-email-form .button:disabled, .auth-mode-toggle:disabled { cursor: not-allowed; opacity: .48; }
+    .auth-mode-toggle { padding: 5px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+    .auth-mode-toggle:hover { color: var(--text); }
+    .auth-divider { display: flex; align-items: center; gap: 12px; margin-top: 19px; color: var(--muted); font-size: 11px; }
+    .auth-divider::before, .auth-divider::after { height: 1px; flex: 1; background: var(--line); content: ""; }
     .auth-status { min-height: 42px; margin: 17px 0 0 !important; color: #d5d0d3 !important; font-size: 12px !important; }
     footer { border-top: 1px solid var(--line); }
     .footer-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; }
@@ -136,7 +141,7 @@
       .nav-links { gap: 16px; font-size: 11px; }
       .nav-links a[href="#o-nas"] { display: none; }
       .nav-links a:nth-child(2) { display: none; }
-      .nav-cta { padding: 8px 11px; }
+
       .nav-login { padding: 7px 9px; }
       .hero { min-height: 740px; min-height: min(790px, 100svh); }
       .hero-inner { padding-top: 64px; }
@@ -145,7 +150,7 @@
       .hero-foot { bottom: 22px; font-size: 9px; }
       .ticker-inner { justify-content: flex-start; overflow: hidden; gap: 25px; }
       .about { padding: 76px 0; }
-      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+
       .about-art { min-height: 230px; }
       .section { padding: 76px 0; }
       .section-heading { display: block; margin-bottom: 28px; }
@@ -153,14 +158,12 @@
       .playstyle-grid { grid-template-columns: 1fr; }
       .play-card { min-height: 190px; }
       .play-number { margin-bottom: 24px; }
-      .recruit { padding: 68px 0; }
-      .recruit-box { align-items: flex-start; flex-direction: column; }
+
       .footer-inner { min-height: 72px; }
     }
     @media (max-width: 390px) {
       .nav-links { gap: 7px; font-size: 10px; }
       .nav-links a:first-child { display: none; }
-      .nav-cta { padding: 7px 8px; }
       .nav-login { padding: 7px 8px; }
       .brand-logo { width: 50px; height: 38px; }
       h1 { font-size: 39px; }
@@ -186,7 +189,6 @@
         <a href="#o-nas">O drużynie</a>
         <a href="#styl-gry">Styl gry</a>
         <a href="https://discord.gg/5vS7Gjc6w" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-        <a class="nav-cta" href="#rekrutacja">Rekrutacja</a>
         <button class="nav-login" type="button" id="open-login">Logowanie</button>
       </div>
     </nav>
@@ -200,7 +202,6 @@
         <p class="hero-copy">RLCTEAM — gramy szybko, rotujemy z głową i walczymy o każdą piłkę. Na boisku liczy się zgranie całej ekipy.</p>
         <div class="hero-actions">
           <a class="button" href="https://discord.gg/5vS7Gjc6w" target="_blank" rel="noopener noreferrer">Wbijaj na Discord <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href="#rekrutacja">Dołącz do gry</a>
         </div>
       </div>
       <svg class="hero-emblem" viewBox="0 0 620 400" aria-hidden="true">
@@ -231,14 +232,6 @@
 
     <section class="about wrap" id="o-nas">
       <div class="about-grid">
-        <div>
-          <p class="eyebrow">Kim jesteśmy</p>
-          <h2>Więcej niż<br>solo queue.</h2>
-          <div class="about-copy">
-            <p>RLCTEAM to ekipa Rocket League, która stawia na komunikację, pewne rotacje i dobrą atmosferę — zarówno w meczu, jak i poza nim.</p>
-            <p>Gramy zespołowo, wyciągamy wnioski po każdej akcji i nie odpuszczamy, kiedy piłka jest jeszcze w grze.</p>
-          </div>
-        </div>
         <div class="about-art" aria-label="Logo RLCTEAM">
           <svg class="about-logo" viewBox="0 0 320 150" aria-hidden="true">
             <defs><linearGradient id="about-logo-color" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#eee9e9"/><stop offset=".55" stop-color="#ff5057"/><stop offset="1" stop-color="#ff101d"/></linearGradient></defs>
@@ -276,18 +269,6 @@
       </div>
     </section>
 
-    <section class="recruit wrap" id="rekrutacja">
-      <div class="recruit-box">
-        <div>
-          <p class="eyebrow">Miejsce w składzie czeka</p>
-          <h2>Szukasz ekipy?<br>Zagraj z RLCTEAM.</h2>
-        </div>
-        <a class="button" href="mailto:kontakt@rlcteam.example?subject=Rekrutacja%20RLCTEAM">
-          Napisz do nas
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </section>
   </main>
 
   <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
@@ -295,10 +276,20 @@
       <button class="auth-close" type="button" id="close-login" aria-label="Zamknij okno logowania">×</button>
       <p class="eyebrow">RLCCREW account</p>
       <h2 id="auth-title">Zaloguj się</h2>
-      <p>Wybierz konto, którym chcesz się zalogować.</p>
+      <p>Zaloguj się lub utwórz konto.</p>
+      <div class="auth-email">
+        <form class="auth-email-form" id="email-auth-form">
+          <label for="auth-email">E-mail</label>
+          <input id="auth-email" name="email" type="email" autocomplete="email" required>
+          <label for="auth-password">Hasło</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+          <button class="button" type="submit" id="email-submit">Zaloguj się</button>
+        </form>
+        <button class="auth-mode-toggle" type="button" id="email-mode-toggle">Nie masz konta? Zarejestruj się</button>
+      </div>
+      <div class="auth-divider" aria-hidden="true">lub</div>
       <div class="auth-providers">
         <button class="button" type="button" id="login-discord">Kontynuuj przez Discord</button>
-        <button class="button button-secondary" type="button" id="login-google">Kontynuuj przez Google</button>
         <button class="button button-secondary" type="button" id="logout" hidden>Wyloguj</button>
       </div>
       <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
@@ -320,8 +311,14 @@
     const authDialog = document.getElementById("auth-dialog");
     const authStatus = document.getElementById("auth-status");
     const loginDiscord = document.getElementById("login-discord");
-    const loginGoogle = document.getElementById("login-google");
+    const emailAuthForm = document.getElementById("email-auth-form");
+    const emailInput = document.getElementById("auth-email");
+    const passwordInput = document.getElementById("auth-password");
+    const emailSubmit = document.getElementById("email-submit");
+    const emailModeToggle = document.getElementById("email-mode-toggle");
+    const authDivider = document.querySelector(".auth-divider");
     const logoutButton = document.getElementById("logout");
+    let emailAuthMode = "login";
     const supabaseReady = Boolean(window.supabase)
       && SUPABASE_URL.startsWith("https://")
       && !SUPABASE_URL.startsWith("WSTAW_")
@@ -333,7 +330,9 @@
 
     function updateSession(session) {
       loginDiscord.hidden = Boolean(session);
-      loginGoogle.hidden = Boolean(session);
+      emailAuthForm.hidden = Boolean(session);
+      emailModeToggle.hidden = Boolean(session);
+      authDivider.hidden = Boolean(session);
       logoutButton.hidden = !session;
       if (session) {
         authStatus.textContent = "Zalogowano.";
@@ -344,7 +343,10 @@
 
     if (!authClient) {
       loginDiscord.disabled = true;
-      loginGoogle.disabled = true;
+      emailAuthForm.querySelectorAll("input, button").forEach(control => {
+        control.disabled = true;
+      });
+      emailModeToggle.disabled = true;
       authStatus.textContent = window.supabase
         ? "Logowanie wymaga konfiguracji projektu Supabase."
         : "Nie udało się załadować logowania. Odśwież stronę i spróbuj ponownie.";
@@ -358,10 +360,61 @@
       if (event.target === authDialog) authDialog.close();
     });
 
+    emailModeToggle.addEventListener("click", () => {
+      emailAuthMode = emailAuthMode === "login" ? "signup" : "login";
+      const isSignup = emailAuthMode === "signup";
+      emailSubmit.textContent = isSignup ? "Utwórz konto" : "Zaloguj się";
+      emailModeToggle.textContent = isSignup
+        ? "Masz już konto? Zaloguj się"
+        : "Nie masz konta? Zarejestruj się";
+      passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
+      authStatus.textContent = "";
+    });
+
+    emailAuthForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!authClient) return;
+
+      emailSubmit.disabled = true;
+      emailModeToggle.disabled = true;
+      loginDiscord.disabled = true;
+      authStatus.textContent = emailAuthMode === "signup"
+        ? "Tworzenie konta…"
+        : "Logowanie…";
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const redirectTo = window.location.href.split(/[?#]/)[0];
+
+      try {
+        if (emailAuthMode === "signup") {
+          const { data, error } = await authClient.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: redirectTo }
+          });
+          if (error) {
+            authStatus.textContent = `Nie udało się utworzyć konta: ${error.message}`;
+          } else if (!data.session) {
+            authStatus.textContent = "Konto utworzone. Sprawdź pocztę i potwierdź adres e-mail.";
+          }
+        } else {
+          const { error } = await authClient.auth.signInWithPassword({ email, password });
+          if (error) authStatus.textContent = `Nie udało się zalogować: ${error.message}`;
+        }
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        authStatus.textContent = `Wystąpił błąd logowania: ${message}`;
+      } finally {
+        emailSubmit.disabled = false;
+        emailModeToggle.disabled = false;
+        loginDiscord.disabled = false;
+      }
+    });
+
     async function signIn(provider) {
       if (!authClient) return;
       loginDiscord.disabled = true;
-      loginGoogle.disabled = true;
       authStatus.textContent = "Łączenie z dostawcą logowania…";
       const redirectTo = window.location.href.split(/[?#]/)[0];
       try {
@@ -375,12 +428,10 @@
         authStatus.textContent = `Nie udało się rozpocząć logowania: ${message}`;
       } finally {
         loginDiscord.disabled = false;
-        loginGoogle.disabled = false;
       }
     }
 
     loginDiscord.addEventListener("click", () => signIn("discord"));
-    loginGoogle.addEventListener("click", () => signIn("google"));
     logoutButton.addEventListener("click", async () => {
       if (!authClient) return;
       try {
