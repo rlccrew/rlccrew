@@ -83,14 +83,9 @@
       right: max(2vw, calc((100vw - var(--content)) / 2 - 20px));
       top: 50%;
       transform: translateY(-41%) rotate(-7deg);
-      opacity: .92;
+      opacity: .28;
       filter: drop-shadow(0 20px 65px rgba(255,20,35,.28));
     }
-    .hero-foot { position: absolute; right: max(24px, calc((100vw - var(--content)) / 2)); bottom: 32px; color: #aaa4a8; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .ticker { overflow: hidden; border-block: 1px solid var(--line); background: #101012; }
-    .ticker-inner { min-height: 52px; display: flex; align-items: center; justify-content: center; gap: clamp(18px, 4vw, 55px); color: #d2ced1; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-    .ticker span { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
-    .ticker span::before { content: "✦"; color: var(--red); font-size: 12px; }
     .about { padding: 110px 0 120px; }
     .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
     h2 { margin-bottom: 18px; font-size: clamp(38px, 5vw, 60px); line-height: .99; font-style: italic; font-weight: 850; letter-spacing: -.065em; text-transform: uppercase; }
@@ -98,15 +93,6 @@
     .about-art::before, .about-art::after { content: ""; position: absolute; width: 85%; height: 46%; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; transform: perspective(350px) rotateX(68deg); }
     .about-art::after { width: 60%; height: 32%; border-color: rgba(255,37,45,.3); }
     .about-logo { position: relative; z-index: 1; width: 66%; max-width: 360px; filter: drop-shadow(0 0 25px rgba(255,37,45,.4)); }
-    .section { padding: 98px 0 108px; background: #101012; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
-    .section-heading h2 { max-width: 530px; margin: 0; }
-    .section-heading > p { max-width: 310px; margin: 0 0 4px; color: var(--muted); font-size: 13px; }
-    .playstyle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
-    .play-card { min-height: 230px; padding: 25px; border: 1px solid var(--line); background: linear-gradient(145deg, #19191c, #111113 72%); }
-    .play-number { display: block; margin-bottom: 36px; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
-    .play-card h3 { margin-bottom: 9px; font-size: 19px; font-style: italic; font-weight: 850; letter-spacing: -.035em; text-transform: uppercase; }
-    .play-card p { max-width: 290px; margin: 0; color: var(--muted); font-size: 13px; }
     .auth-dialog { width: min(440px, calc(100% - 32px)); padding: 0; border: 1px solid rgba(255,37,45,.4); background: var(--panel); color: var(--text); }
     .auth-dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(5px); }
     .auth-dialog [hidden] { display: none !important; }
@@ -145,20 +131,11 @@
       .nav-login { padding: 7px 9px; }
       .hero { min-height: 740px; min-height: min(790px, 100svh); }
       .hero-inner { padding-top: 64px; }
-      .hero-emblem { width: 83vw; right: -25vw; top: 61%; opacity: .38; }
+      .hero-emblem { width: 83vw; right: -25vw; top: 61%; opacity: .18; }
       .hero-copy { max-width: 390px; font-size: 14px; }
-      .hero-foot { bottom: 22px; font-size: 9px; }
-      .ticker-inner { justify-content: flex-start; overflow: hidden; gap: 25px; }
       .about { padding: 76px 0; }
 
       .about-art { min-height: 230px; }
-      .section { padding: 76px 0; }
-      .section-heading { display: block; margin-bottom: 28px; }
-      .section-heading > p { margin-top: 15px; }
-      .playstyle-grid { grid-template-columns: 1fr; }
-      .play-card { min-height: 190px; }
-      .play-number { margin-bottom: 24px; }
-
       .footer-inner { min-height: 72px; }
     }
     @media (max-width: 390px) {
@@ -186,8 +163,6 @@
         <span class="brand-name">RLCCREW</span>
       </a>
       <div class="nav-links">
-        <a href="#o-nas">O drużynie</a>
-        <a href="#styl-gry">Styl gry</a>
         <a href="https://discord.gg/5vS7Gjc6w" target="_blank" rel="noopener noreferrer">Discord ↗</a>
         <button class="nav-login" type="button" id="open-login">Logowanie</button>
       </div>
@@ -197,38 +172,32 @@
   <main>
     <section class="hero" id="start">
       <div class="hero-inner wrap">
-        <p class="eyebrow">Rocket League • Polska</p>
+        <p class="eyebrow">Rocket League Crew PL</p>
         <h1>Wbijajcie na<br>nasz serwer<br><span>Discord</span></h1>
-        <p class="hero-copy">RLCTEAM — gramy szybko, rotujemy z głową i walczymy o każdą piłkę. Na boisku liczy się zgranie całej ekipy.</p>
+        <p class="hero-copy">RLC TEAM — drużyna Rocket League. Prowadzimy live'y na naszym TikToku i gramy z widzami.</p>
         <div class="hero-actions">
           <a class="button" href="https://discord.gg/5vS7Gjc6w" target="_blank" rel="noopener noreferrer">Wbijaj na Discord <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <svg class="hero-emblem" viewBox="0 0 620 400" aria-hidden="true">
         <defs>
-          <linearGradient id="car-paint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#d9d4d7"/><stop offset=".45" stop-color="#ff4b53"/><stop offset="1" stop-color="#a30010"/></linearGradient>
-          <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff1d2b" stop-opacity="0"/><stop offset="1" stop-color="#ff1d2b" stop-opacity=".85"/></linearGradient>
+          <linearGradient id="car-paint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".44" stop-color="#d9d4d7"/><stop offset=".48" stop-color="#ff4b53"/><stop offset="1" stop-color="#a30010"/></linearGradient>
+          <linearGradient id="car-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d5edf3"/><stop offset="1" stop-color="#718c98"/></linearGradient>
+          <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff1d2b" stop-opacity="0"/><stop offset="1" stop-color="#ff1d2b" stop-opacity=".65"/></linearGradient>
           <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
         </defs>
-        <path d="M32 286 252 239 420 258 600 220 432 290 209 314Z" fill="url(#trail)" opacity=".8"/>
-        <ellipse cx="371" cy="315" rx="180" ry="25" fill="#ff1726" opacity=".28" filter="url(#glow)"/>
-        <path d="m177 270 43-53 93-20 87 18 42 46 69 17-17 47-90 13-38-31-132-8-35 33-73-9-24-31Z" fill="url(#car-paint)" stroke="#fff" stroke-opacity=".46" stroke-width="3"/>
-        <path d="m247 217 67-14 68 15 28 38-185-4Z" fill="#111114" stroke="#ff7278" stroke-opacity=".65" stroke-width="3"/>
-        <path d="m264 222 50-10 15 31-76-1Zm77-9 37 8 20 24h-43Z" fill="#b9dbe5" fill-opacity=".72"/>
-        <path d="m172 273-98-28 60 41-53 17 89 8Zm340-7 75 13-59 13 40 22-93-11Z" fill="#ff2834"/>
-        <path d="M193 286h287" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
-        <circle cx="231" cy="310" r="37" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="231" cy="310" r="17" fill="#ff2935"/>
-        <circle cx="431" cy="310" r="37" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="431" cy="310" r="17" fill="#ff2935"/>
-        <path d="m260 350-65 19m24-29-96 15m336-2 74 14" stroke="#ff252d" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+        <path d="M55 278 166 258 285 268 408 244 584 256 455 290 230 318 96 304Z" fill="url(#trail)" opacity=".7"/>
+        <ellipse cx="326" cy="320" rx="178" ry="24" fill="#ff1726" opacity=".22" filter="url(#glow)"/>
+        <path d="m92 270 38-16 29-34 16-37q4-9 15-9h124q17 0 31 16l39 43 108 15 42 22-11 28-50 7q-8-37-44-37t-45 38l-116 3q-8-37-44-37t-45 38l-51-6-25-20Z" fill="url(#car-paint)" stroke="#fff" stroke-opacity=".46" stroke-width="3"/>
+        <path d="m174 222 12-29q3-8 12-8h49v38Zm83-37h45q12 0 22 13l20 24h-87Z" fill="url(#car-glass)" stroke="#ff7278" stroke-opacity=".52" stroke-width="3"/>
+        <path d="m250 185-1 39m80-37-7 37" stroke="#f7f5f5" stroke-opacity=".55" stroke-width="3"/>
+        <path d="m150 255 30-7m204-16 15 14 92 13" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="3"/>
+        <path d="m99 271-48-15 35 27-27 14 48 3m422-33 68 8-47 15 32 17-57-5" fill="#ff2834"/>
+        <circle cx="218" cy="299" r="36" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="218" cy="299" r="16" fill="#ff2935"/>
+        <circle cx="421" cy="299" r="36" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="421" cy="299" r="16" fill="#ff2935"/>
+        <path d="m249 348-58 16m25-28-81 12m311-1 67 11" stroke="#ff252d" stroke-width="5" stroke-linecap="round" opacity=".55"/>
       </svg>
-      <span class="hero-foot">Boostuj. Rotuj. Strzelaj.</span>
     </section>
-
-    <div class="ticker" aria-label="Nasze motto">
-      <div class="ticker-inner wrap">
-        <span>Team play</span><span>Fast rotations</span><span>Clean touches</span><span>RLCTEAM</span>
-      </div>
-    </div>
 
     <section class="about wrap" id="o-nas">
       <div class="about-grid">
@@ -243,32 +212,6 @@
       </div>
     </section>
 
-    <section class="section" id="styl-gry">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><p class="eyebrow">Na boisku</p><h2>Gramy z głową.<br>Atakujemy razem.</h2></div>
-          <p>Każdy mecz to komunikacja, dobre decyzje i wsparcie dla teammate'a. Tak budujemy naszą grę.</p>
-        </div>
-        <div class="playstyle-grid">
-          <article class="play-card">
-            <span class="play-number">01 / ROTACJA</span>
-            <h3>Zawsze jest backup</h3>
-            <p>Trzymamy pozycje i asekurujemy się nawzajem. Presja działa najlepiej, kiedy cała trójka jest w grze.</p>
-          </article>
-          <article class="play-card">
-            <span class="play-number">02 / KOMUNIKACJA</span>
-            <h3>Callujemy konkretnie</h3>
-            <p>Krótki call, szybka decyzja. Wiemy, kto atakuje, kto broni i kiedy pora odpuścić piłkę.</p>
-          </article>
-          <article class="play-card">
-            <span class="play-number">03 / TEAMPLAY</span>
-            <h3>Tworzymy okazje</h3>
-            <p>Podania, follow-upy i wspólne akcje. Gramy dla wyniku drużyny, nie tylko własnego highlightu.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
@@ -276,7 +219,7 @@
       <button class="auth-close" type="button" id="close-login" aria-label="Zamknij okno logowania">×</button>
       <p class="eyebrow">RLCCREW account</p>
       <h2 id="auth-title">Zaloguj się</h2>
-      <p>Zaloguj się lub utwórz konto.</p>
+      <p id="auth-description">Zaloguj się e-mailem i hasłem albo przez Discorda.</p>
       <div class="auth-email">
         <form class="auth-email-form" id="email-auth-form">
           <label for="auth-email">E-mail</label>
@@ -309,6 +252,8 @@
     const SUPABASE_URL = "https://dcuertdbqornezunljab.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gvh86zKxuxVfuWNjXELD3g_b-Kq4IMH";
     const authDialog = document.getElementById("auth-dialog");
+    const authTitle = document.getElementById("auth-title");
+    const authDescription = document.getElementById("auth-description");
     const authStatus = document.getElementById("auth-status");
     const loginDiscord = document.getElementById("login-discord");
     const emailAuthForm = document.getElementById("email-auth-form");
@@ -363,7 +308,11 @@
     emailModeToggle.addEventListener("click", () => {
       emailAuthMode = emailAuthMode === "login" ? "signup" : "login";
       const isSignup = emailAuthMode === "signup";
-      emailSubmit.textContent = isSignup ? "Utwórz konto" : "Zaloguj się";
+      authTitle.textContent = isSignup ? "Utwórz konto" : "Zaloguj się";
+      authDescription.textContent = isSignup
+        ? "Wpisz e-mail i hasło, aby założyć konto."
+        : "Zaloguj się e-mailem i hasłem albo przez Discorda.";
+      emailSubmit.textContent = isSignup ? "Zarejestruj się" : "Zaloguj się";
       emailModeToggle.textContent = isSignup
         ? "Masz już konto? Zaloguj się"
         : "Nie masz konta? Zarejestruj się";
