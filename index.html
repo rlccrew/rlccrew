@@ -39,6 +39,9 @@
     .brand-name { font-size: 13px; font-weight: 850; letter-spacing: .2em; }
     .nav-links { display: flex; align-items: center; gap: 34px; color: #d0cdd0; font-size: 13px; }
     .nav-links a:hover { color: var(--red); }
+    .discord-link { display: inline-flex; align-items: center; gap: 8px; }
+    .discord-link svg, .button .discord-icon { width: 18px; height: 18px; flex: 0 0 auto; }
+    .button .discord-icon { width: 17px; height: 17px; }
     .nav-login { padding: 9px 13px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
     .nav-login:hover { border-color: var(--red); color: var(--text); }
     .hero {
@@ -89,6 +92,18 @@
     .about { padding: 110px 0 120px; }
     .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
     h2 { margin-bottom: 18px; font-size: clamp(38px, 5vw, 60px); line-height: .99; font-style: italic; font-weight: 850; letter-spacing: -.065em; text-transform: uppercase; }
+    .stats { padding: 95px 0; border-top: 1px solid var(--line); }
+    .stats-inner { max-width: 760px; margin-inline: auto; text-align: center; }
+    .stats-inner h2 { margin-bottom: 12px; }
+    .stats-inner > p { color: var(--muted); }
+    .stats-form { display: grid; grid-template-columns: 1fr 1.5fr auto; gap: 10px; margin-top: 28px; }
+    .stats-form select, .stats-form input { width: 100%; min-height: 49px; padding: 0 13px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); color: var(--text); font: inherit; }
+    .stats-form input:focus-visible, .stats-form select:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .stats-status { min-height: 24px; margin-top: 14px; color: var(--muted); font-size: 13px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 22px; text-align: left; }
+    .stat-card { padding: 17px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); }
+    .stat-card strong { display: block; color: var(--text); font-size: 22px; line-height: 1.2; }
+    .stat-card span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
     .about-art { position: relative; width: min(100%, 760px); min-height: 310px; margin-inline: auto; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at center, rgba(188,17,28,.2), transparent 55%), transparent; }
     .about-logo { position: relative; z-index: 1; width: 66%; max-width: 360px; opacity: .18; filter: drop-shadow(0 0 25px rgba(255,37,45,.4)); }
     .auth-dialog { width: min(440px, calc(100% - 32px)); padding: 0; border: 1px solid rgba(255,37,45,.4); background: var(--panel); color: var(--text); }
@@ -133,6 +148,9 @@
       .hero-copy { max-width: 390px; font-size: 14px; }
       .about { padding: 76px 0; }
 
+      .stats { padding: 76px 0; }
+      .stats-form { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .about-art { min-height: 230px; }
       .footer-inner { min-height: 72px; }
     }
@@ -161,7 +179,14 @@
         <span class="brand-name">RLCCREW</span>
       </a>
       <div class="nav-links">
-        <a href="https://discord.gg/5vS7Gjc6w" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a href="#statystyki">Statystyki</a>
+        <a class="discord-link" href="https://discord.gg/5vS7Gjc6w" target="_blank" rel="noopener noreferrer" aria-label="Dołącz do Discorda">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.32 4.37A19.8 19.8 0 0 0 15.46 3l-.24.49a18.4 18.4 0 0 1 4.05 1.22 16.4 16.4 0 0 0-13.54 0A18.4 18.4 0 0 1 9.78 3.49L9.54 3a19.8 19.8 0 0 0-4.86 1.37C1.86 8.1 1.15 11.73 1.47 15.32a19.9 19.9 0 0 0 6.02 3.04l1.23-1.99a12.7 12.7 0 0 1-1.94-.93l.47-.37c3.76 1.73 7.83 1.73 11.54 0l.48.37c-.63.36-1.28.68-1.95.93l1.23 1.99a19.9 19.9 0 0 0 6.02-3.04c.38-4.16-.65-7.76-3.25-10.95ZM8.55 13.2c-1.13 0-2.05-1.04-2.05-2.32 0-1.28.9-2.32 2.05-2.32 1.15 0 2.07 1.05 2.05 2.32 0 1.28-.9 2.32-2.05 2.32Zm6.9 0c-1.13 0-2.05-1.04-2.05-2.32 0-1.28.9-2.32 2.05-2.32 1.15 0 2.07 1.05 2.05 2.32 0 1.28-.9 2.32-2.05 2.32Z"/>
+          </svg>
+          <span>Discord</span>
+          <span aria-hidden="true">↗</span>
+        </a>
         <button class="nav-login" type="button" id="open-login">Logowanie</button>
       </div>
     </nav>
@@ -194,6 +219,26 @@
         <circle cx="431" cy="310" r="37" fill="#09090b" stroke="#6b676b" stroke-width="5"/><circle cx="431" cy="310" r="17" fill="#ff2935"/>
         <path d="m260 350-65 19m24-29-96 15m336-2 74 14" stroke="#ff252d" stroke-width="5" stroke-linecap="round" opacity=".65"/>
       </svg>
+    </section>
+
+    <section class="stats" id="statystyki">
+      <div class="stats-inner wrap">
+        <p class="eyebrow">Rocket League Tracker</p>
+        <h2>Sprawdź statystyki</h2>
+        <p>Wybierz platformę i wpisz nick, aby pobrać statystyki z Tracker Network.</p>
+        <form class="stats-form" id="stats-form">
+          <select id="stats-platform" name="platform" aria-label="Platforma" required>
+            <option value="steam">Steam</option>
+            <option value="epic">Epic Games</option>
+            <option value="psn">PlayStation</option>
+            <option value="xbl">Xbox</option>
+          </select>
+          <input id="stats-nickname" name="nickname" type="text" autocomplete="off" maxlength="80" placeholder="Nick / ID gracza" required>
+          <button class="button" type="submit">Pokaż statystyki</button>
+        </form>
+        <p class="stats-status" id="stats-status" role="status" aria-live="polite"></p>
+        <div class="stats-grid" id="stats-results" hidden></div>
+      </div>
     </section>
 
     <section class="about wrap" id="o-nas">
@@ -229,7 +274,12 @@
       </div>
       <div class="auth-divider" aria-hidden="true">lub</div>
       <div class="auth-providers">
-        <button class="button" type="button" id="login-discord">Kontynuuj przez Discord</button>
+        <button class="button" type="button" id="login-discord">
+          <svg class="discord-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.32 4.37A19.8 19.8 0 0 0 15.46 3l-.24.49a18.4 18.4 0 0 1 4.05 1.22 16.4 16.4 0 0 0-13.54 0A18.4 18.4 0 0 1 9.78 3.49L9.54 3a19.8 19.8 0 0 0-4.86 1.37C1.86 8.1 1.15 11.73 1.47 15.32a19.9 19.9 0 0 0 6.02 3.04l1.23-1.99a12.7 12.7 0 0 1-1.94-.93l.47-.37c3.76 1.73 7.83 1.73 11.54 0l.48.37c-.63.36-1.28.68-1.95.93l1.23 1.99a19.9 19.9 0 0 0 6.02-3.04c.38-4.16-.65-7.76-3.25-10.95ZM8.55 13.2c-1.13 0-2.05-1.04-2.05-2.32 0-1.28.9-2.32 2.05-2.32 1.15 0 2.07 1.05 2.05 2.32 0 1.28-.9 2.32-2.05 2.32Zm6.9 0c-1.13 0-2.05-1.04-2.05-2.32 0-1.28.9-2.32 2.05-2.32 1.15 0 2.07 1.05 2.05 2.32 0 1.28-.9 2.32-2.05 2.32Z"/>
+          </svg>
+          <span>Kontynuuj przez Discord</span>
+        </button>
         <button class="button button-secondary" type="button" id="logout" hidden>Wyloguj</button>
       </div>
       <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
@@ -245,6 +295,63 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const statsForm = document.getElementById("stats-form");
+    const statsPlatform = document.getElementById("stats-platform");
+    const statsNickname = document.getElementById("stats-nickname");
+    const statsStatus = document.getElementById("stats-status");
+    const statsResults = document.getElementById("stats-results");
+
+    function showStat(label, value) {
+      const card = document.createElement("div");
+      card.className = "stat-card";
+      const strong = document.createElement("strong");
+      strong.textContent = value || "—";
+      const caption = document.createElement("span");
+      caption.textContent = label;
+      card.append(strong, caption);
+      statsResults.append(card);
+    }
+
+    statsForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const nickname = statsNickname.value.trim();
+      const platform = statsPlatform.value;
+      if (!nickname) {
+        statsStatus.textContent = "Wpisz nick lub ID gracza.";
+        statsNickname.focus();
+        return;
+      }
+
+      statsStatus.textContent = "Ładowanie statystyk…";
+      statsResults.replaceChildren();
+      statsResults.hidden = true;
+      const submitButton = statsForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+
+      try {
+        const response = await fetch(`/api/rocket-league-stats?platform=${encodeURIComponent(platform)}&nickname=${encodeURIComponent(nickname)}`);
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.error || "Nie udało się pobrać statystyk.");
+        }
+
+        showStat("Mecze", payload.matches);
+        showStat("Wygrane", payload.wins);
+        showStat("Gole", payload.goals);
+        showStat("Asysty", payload.assists);
+        showStat("Obrony", payload.saves);
+        showStat("Strzały", payload.shots);
+        showStat("MVP", payload.mvps);
+        showStat("Wynik", payload.score);
+        statsResults.hidden = false;
+        statsStatus.textContent = `Statystyki dla ${payload.playerName || nickname}.`;
+      } catch (error) {
+        statsStatus.textContent = error instanceof Error ? error.message : "Nie udało się pobrać statystyk.";
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
 
     const SUPABASE_URL = "https://dcuertdbqornezunljab.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gvh86zKxuxVfuWNjXELD3g_b-Kq4IMH";
